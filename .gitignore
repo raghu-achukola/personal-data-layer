@@ -1,0 +1,9 @@
+# Never commit real data, catalogs, or derived media.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+pdl-home/
+eval/private/

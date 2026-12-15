@@ -98,3 +98,14 @@ The catalog makes retrieval easy, but each domain needs a thin, real logic layer
   Encrypted offsite backup (client-side encryption preserves privacy).
 - The real constraint is **compute for ingest-time enrichment** (GPU time over
   years of video), which is exactly what overnight batch absorbs.
+
+## Media pipeline as built (Phase 1, 2026-12-14)
+```
+scan -> segments (scene cuts + <=8 s pieces, 1 keyframe each, cut flags)
+     -> transcripts (Whisper, per video)
+     -> embeddings (SigLIP, per keyframe: cheap, dense, "best moment" search)
+     -> shots (merge segments: hard cut OR embedding drift; max 60 s)
+     -> captions (local VLM, ONE call per shot with 3 frames: the play-by-play)
+search = RRF(visual per frame -> shot, caption keywords per shot, transcript keywords per shot)
+```
+Principle: **dense + cheap at the frame level, expensive work once per semantic unit (shot).**
