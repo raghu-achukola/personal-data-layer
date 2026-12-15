@@ -16,3 +16,4 @@ phases elaborated, no first ingestor chosen. See `docs/05-open-decisions.md`.
 5. `docs/04-working-rules.md` — owner's planning and data-project rules.
 6. `docs/05-open-decisions.md` — what is NOT decided yet. Don't decide these unilaterally.
 7. `docs/06-dev-loop-and-isolation.md` — DEFERRED option: using a cloud coding assistant safely. Not the default.
+8. `docs/concepts.md` — plain-language notebook of the architecture ideas (tags vs embeddings vs query-time LLM, tokens, RRF, ...). Good primer.
